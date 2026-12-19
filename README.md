@@ -1,68 +1,67 @@
-# SYNAPSE — Interactive AI Architecture Lab
+# SYNAPSE — Интерактивная лаборатория архитектуры ИИ
 
 <p align="center">
-  <strong>An interactive engineering showcase visualizing how modern Artificial Intelligence works — from BPE tokenization and 3D semantic embeddings to Self-Attention, RAG, ReAct Agents, and MCP.</strong>
+  <strong>Флагманская интерактивная витрина, наглядно объясняющая, как устроен и мыслит современный искусственный интеллект: от BPE-токенизации и 3D-пространства эмбеддингов до Self-Attention, RAG, AI-агентов и протокола MCP.</strong>
 </p>
 
 <p align="center">
-  <code>React 19</code> · <code>TypeScript</code> · <code>Three.js WebGL</code> · <code>Framer Motion</code> · <code>Tailwind CSS v4</code> · <code>Bilingual (RU / EN)</code>
+  <code>React 19</code> · <code>TypeScript</code> · <code>Three.js WebGL</code> · <code>Framer Motion</code> · <code>Tailwind CSS v4</code> · <code>RU / EN</code>
 </p>
 
 ---
 
-## Overview
+## О проекте
 
-**SYNAPSE** is a portfolio-grade interactive AI laboratory inspired by the precision of **Apple**, the hardware telemetry of **NVIDIA**, and modern frontier research labs. Instead of static diagrams, every module runs real client-side math and interactive simulations at 60 FPS, with an optional **BYOK (Bring Your Own Key)** integration for live OpenAI and Google Gemini APIs.
+**SYNAPSE** — это интерактивная инженерная витрина, объединяющая эстетику **Apple**, телеметрию **NVIDIA** и визуальный язык современных исследовательских лабораторий. Вместо статичных схем каждый модуль работает на реальной клиентской математике и интерактивных симуляциях в 60 FPS, а в **Interactive Playground** можно дополнительно подключить свой ключ **OpenAI** или **Google Gemini API**.
 
-### Live 6-Stage Real-Time Inference Pipeline
-Type any prompt (or pick a preset like *"Как работает искусственный интеллект?"* / *"How does artificial intelligence work?"*) and watch the inference pipeline step by step:
-1. **Tokenization** — real-time BPE-style subword segmentation with token IDs and byte representation.
-2. **Vector Embeddings** — 16-dimensional activation heatmaps for each token.
-3. **Attention Links** — interactive SVG arc diagram showing token-to-token attention weights on hover.
-4. **Neural Network Layers** — 12-layer Transformer stack (`RMSNorm → MHA → SwiGLU`).
-5. **Next-Token Probabilities** — live Softmax distribution with interactive `Temperature` and `Top-P` sliders.
-6. **Autoregressive Generation** — token-by-token streaming output with throughput telemetry.
+### Главный 6-ступенчатый пайплайн инференса в реальном времени
+Пользователь вводит произвольный запрос (например, *«Как работает искусственный интеллект?»*) и пошагово наблюдает весь цикл работы языковой модели:
 
----
-
-## 8 Interactive Modules
-
-| # | Module | Interactive Capabilities |
-|---|--------|--------------------------|
-| 01 | **Neural Networks** | Interactive `3 → 4 → 4 → 2` network, input sliders, `GELU` / `ReLU` / `Sigmoid` / `Tanh` curves, forward pass, and backpropagation step with live MSE loss. |
-| 02 | **Tokens & 3D Embeddings** | **Three.js WebGL 3D semantic space** with `OrbitControls`, custom word projection into 3D, Top-5 cosine similarity neighbors, and **3D Vector Arithmetic** (`King − Man + Woman ≈ Queen`). |
-| 03 | **Transformers** | Decoder-Only architecture flow (`Token + RoPE → RMSNorm → Grouped-Query Attention → SwiGLU FFN → LM Head`) with tensor shape and kernel inspector. |
-| 04 | **Self-Attention** | Editable sentence input, 4 specialized attention heads (`Semantic`, `Positional`, `Coreference`, `Syntax`), `Causal Mask` toggle, and `QKᵀ / √d_k` heatmap. |
-| 05 | **RAG** | Real-time vector search over knowledge chunks with `Top-K` and `Min Score` sliders, similarity scores, and grounded answers with citations. |
-| 06 | **AI Agents** | Step-by-step **ReAct** reasoning loop simulator (`Thought → Action → Observation → Reflection → Answer`). |
-| 07 | **MCP (Model Context Protocol)** | Interactive `Host ↔ MCP Router ↔ Servers` topology (`Filesystem`, `GitHub`, `PostgreSQL`, `Web Search`) with live `JSON-RPC 2.0` payload inspector. |
-| 08 | **Interactive Playground** | Full sandbox with `Temperature`, `Top-K`, `Top-P` controls, instant local inference engine, and optional **OpenAI / Gemini API** live streaming. |
+1. **Токенизация** — BPE-разбиение текста на субсловные токены с числовыми ID.
+2. **Векторные эмбеддинги** — отображение токенов в 16-мерные тепловые карты активаций.
+3. **Связи Attention** — интерактивная дуговая диаграмма весов внимания при наведении на любой токен.
+4. **Слои нейросети** — прохождение сигнала через 12 слоёв трансформера (`RMSNorm → MHA → SwiGLU`).
+5. **Вероятности следующего токена** — живое Softmax-распределение с настройкой `Temperature` и `Top-P`.
+6. **Авторегрессионная генерация** — потоковый вывод ответа токен за токеном.
 
 ---
 
-## Quick Start
+## 8 интерактивных разделов
+
+| № | Раздел | Возможности |
+|---|--------|-------------|
+| 01 | **Neural Networks** | Интерактивная сеть `3 → 4 → 4 → 2`, ползунки входов, переключение функций активации (`GELU`, `ReLU`, `Sigmoid`, `Tanh`) с графиком, прямой проход и шаг обучения (`Backprop`) с падением `MSE Loss`. |
+| 02 | **Tokens & Embeddings (3D)** | Полноценное **WebGL 3D-пространство эмбеддингов** на Three.js (`OrbitControls`), поиск и проекция собственных слов в 3D, Top-5 ближайших соседей по косинусному сходству и **векторная арифметика** (`Король − Мужчина + Женщина ≈ Королева`). |
+| 03 | **Transformers** | Анатомия Decoder-Only трансформера (`Token + RoPE → RMSNorm → Grouped-Query Attention → SwiGLU FFN → LM Head`) с инспектором формул и форм тензоров. |
+| 04 | **Self-Attention** | Матрица весов `N × N`, 4 специализированные головы внимания (`Семантика`, `Позиция`, `Кореференция`, `Синтаксис`), переключатель `Causal Mask` и расчёт `QKᵀ / √d_k`. |
+| 05 | **RAG** | Векторный поиск по базе знаний с настройкой `Top-K` и `Min Score`, оценкой сходства чанков и генерацией ответа с цитированием источников. |
+| 06 | **AI Agents** | Пошаговый симулятор цикла рассуждений **ReAct** (`Thought → Action → Observation → Reflection → Answer`). |
+| 07 | **MCP (Model Context Protocol)** | Интерактивная топология `Host ↔ MCP Router ↔ Servers` (`Filesystem`, `GitHub`, `PostgreSQL`, `Web Search`) с живым инспектором сообщений `JSON-RPC 2.0`. |
+| 08 | **Interactive Playground** | Единая песочница с параметрами `Temperature`, `Top-K`, `Top-P`, локальным движком и опциональным подключением **OpenAI / Gemini API**. |
+
+---
+
+## Быстрый старт
 
 ```bash
-# 1. Clone the repository
+# 1. Клонировать репозиторий
 git clone https://github.com/MinaevNik/Synapse.git
 cd Synapse
 
-# 2. Install dependencies
+# 2. Установить зависимости
 npm install
 
-# 3. Start development server
+# 3. Запустить локальный сервер разработки
 npm run dev
 
-# 4. Build for production
+# 4. Собрать production-версию
 npm run build
 ```
 
 ---
 
-## О проекте (RU)
-
-**SYNAPSE** — интерактивная инженерная витрина, наглядно объясняющая устройство современного искусственного интеллекта:
-- **6-ступенчатый пайплайн инференса в реальном времени**: от токенизации и эмбеддингов до весов Attention, слоёв нейросети, Softmax-вероятностей и потоковой генерации ответа.
-- **3D-пространство эмбеддингов (WebGL / Three.js)**: вращение, поиск, проекция собственных слов и векторная арифметика (`Король − Мужчина + Женщина ≈ Королева`).
-- **8 интерактивных лабораторий**: Нейросети, Токены и 3D, Трансформеры, Self-Attention, RAG, AI-Агенты (ReAct), протокол MCP (`JSON-RPC 2.0`) и Interactive Playground с поддержкой локального движка и внешнего API (OpenAI / Gemini).
-- **Двуязычный интерфейс (RU / EN)** с мгновенным переключением в шапке сайта.
+## Технологический стек
+- **Frontend:** React 19, TypeScript, Vite 6
+- **3D-графика:** Three.js (WebGL + OrbitControls)
+- **Стилизация и анимации:** Tailwind CSS v4, Framer Motion, Lucide Icons
+- **Двуязычность:** встроенный переключатель **RU / EN** в шапке сайта
